@@ -1,0 +1,6 @@
+allowBuilds:
+  # Image pipeline. Used by scripts/ to produce the transparent brand logo,
+  # the icon set and optimised media from the assets Client supplied.
+  # Its install script fetches a prebuilt binary; approved deliberately.
+  sharp: true
+  unrs-resolver: false

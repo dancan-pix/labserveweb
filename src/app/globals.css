@@ -1,0 +1,491 @@
+/* src/app/globals.css
+ *
+ * LAYER 3 — UTILITIES.
+ *
+ * Exposes the semantic tokens from themes.css as Tailwind utilities, defines
+ * the `type-*` role ladder, and sets the base layer. Nothing here invents a
+ * value: every entry points at a token.
+ *
+ * Tailwind's default palette is switched OFF below. `bg-blue-500` does not
+ * exist, so a colour that escapes the system fails visibly instead of looking
+ * plausible — which is what makes `pnpm check:tokens` worth trusting.
+ *
+ * See docs/DESIGN_SYSTEM.md.
+ */
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@import '../styles/tokens.css';
+@import '../styles/themes.css';
+
+@theme inline {
+  /* Clear Tailwind's palette. Only `transparent` and `currentColor` survive,
+   * because they are mechanisms rather than colours. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* ── Surfaces ──────────────────────────────────────────────────────── */
+  --color-surface-frame: var(--surface-frame);
+  --color-surface-chrome: var(--surface-chrome);
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-base: var(--surface-base);
+  --color-surface-card: var(--surface-card);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-header: var(--surface-header);
+  --color-surface-sticky: var(--surface-sticky);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-selected: var(--surface-selected);
+  --color-surface-disabled: var(--surface-disabled);
+  --color-surface-stripe: var(--surface-stripe);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-raised: var(--surface-dark-raised);
+  --color-surface-dark-inset: var(--surface-dark-inset);
+
+  /* ── Text ──────────────────────────────────────────────────────────── */
+  --color-fg: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-disabled: var(--fg-disabled);
+  --color-fg-inverse: var(--fg-inverse);
+  --color-fg-link: var(--fg-link);
+  --color-fg-link-hover: var(--fg-link-hover);
+  --color-fg-accent: var(--fg-accent);
+  --color-fg-on-dark: var(--fg-on-dark);
+  --color-fg-on-dark-secondary: var(--fg-on-dark-secondary);
+  --color-fg-on-dark-muted: var(--fg-on-dark-muted);
+  --color-fg-on-dark-accent: var(--fg-on-dark-accent);
+  --color-fg-on-image: var(--fg-on-image);
+
+  /* ── Borders ───────────────────────────────────────────────────────── */
+  --color-border: var(--border-default);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-divider: var(--border-divider);
+  --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+  --color-border-on-dark: var(--border-on-dark);
+  --color-input: var(--border-input);
+
+  /* ── Interaction ───────────────────────────────────────────────────── */
+  --color-primary: var(--action-primary);
+  --color-primary-hover: var(--action-primary-hover);
+  --color-primary-fg: var(--action-primary-fg);
+  --color-secondary: var(--action-secondary);
+  --color-secondary-hover: var(--action-secondary-hover);
+  --color-secondary-fg: var(--action-secondary-fg);
+  --color-accent: var(--action-accent);
+  --color-accent-hover: var(--action-accent-hover);
+  --color-accent-fg: var(--action-accent-fg);
+  --color-accent-mark: var(--accent-mark);
+  --color-accent-mark-subtle: var(--accent-mark-subtle);
+  --color-focus: var(--focus-ring);
+  --color-scrim: var(--overlay-scrim);
+  --color-image-scrim: var(--image-scrim);
+
+  /* ── Status ────────────────────────────────────────────────────────── */
+  --color-success: var(--status-success);
+  --color-success-text: var(--status-success-text);
+  --color-success-subtle: var(--status-success-subtle);
+  --color-success-border: var(--status-success-border);
+  --color-warning: var(--status-warning);
+  --color-warning-text: var(--status-warning-text);
+  --color-warning-subtle: var(--status-warning-subtle);
+  --color-warning-border: var(--status-warning-border);
+  --color-error: var(--status-error);
+  --color-error-text: var(--status-error-text);
+  --color-error-subtle: var(--status-error-subtle);
+  --color-error-border: var(--status-error-border);
+  --color-info: var(--status-info);
+  --color-info-text: var(--status-info-text);
+  --color-info-subtle: var(--status-info-subtle);
+  --color-info-border: var(--status-info-border);
+  --color-neutral: var(--status-neutral);
+  --color-neutral-text: var(--status-neutral-text);
+  --color-neutral-subtle: var(--status-neutral-subtle);
+  --color-neutral-border: var(--status-neutral-border);
+  --color-on-fill: var(--status-on-fill);
+
+  /* ── Record state (library / in development / released) ────────────── */
+  --color-state-library: var(--state-library);
+  --color-state-library-text: var(--state-library-text);
+  --color-state-library-subtle: var(--state-library-subtle);
+  --color-state-library-border: var(--state-library-border);
+  --color-state-development: var(--state-development);
+  --color-state-development-text: var(--state-development-text);
+  --color-state-development-subtle: var(--state-development-subtle);
+  --color-state-development-border: var(--state-development-border);
+  --color-state-released: var(--state-released);
+  --color-state-released-text: var(--state-released-text);
+  --color-state-released-subtle: var(--state-released-subtle);
+  --color-state-released-border: var(--state-released-border);
+
+  /* ── Data ──────────────────────────────────────────────────────────── */
+  --color-data-1: var(--data-1);
+  --color-data-2: var(--data-2);
+  --color-data-3: var(--data-3);
+  --color-data-4: var(--data-4);
+  --color-data-5: var(--data-5);
+  --color-data-6: var(--data-6);
+  --color-data-7: var(--data-7);
+  --color-data-8: var(--data-8);
+
+  /* ── Geometry ──────────────────────────────────────────────────────── */
+  --radius-xs: var(--radius-xs-value);
+  --radius-sm: var(--radius-sm-value);
+  --radius-md: var(--radius-md-value);
+  --radius-lg: var(--radius-lg-value);
+  --radius-xl: var(--radius-xl-value);
+  --radius-2xl: var(--radius-2xl-value);
+  --radius-3xl: var(--radius-3xl-value);
+  --radius-4xl: var(--radius-3xl-value);
+  --radius-pill: var(--radius-pill-value);
+
+  /* ── Layout ────────────────────────────────────────────────────────── */
+  --spacing-gutter: var(--layout-gutter);
+  --spacing-section: var(--layout-section-y);
+  --spacing-header: var(--layout-header);
+  --spacing-control-sm: var(--control-sm);
+  --spacing-control-md: var(--control-md);
+  --spacing-control-lg: var(--control-lg);
+  --spacing-row: var(--row-height);
+  --container-page: var(--layout-content-max);
+  --container-prose: var(--layout-prose);
+  --container-modal-sm: var(--layout-modal-sm);
+  --container-modal-md: var(--layout-modal-md);
+  --container-modal-lg: var(--layout-modal-lg);
+  --container-modal-xl: var(--layout-modal-xl);
+
+  /* ── Z-index ───────────────────────────────────────────────────────── */
+  --z-index-raised: var(--z-raised);
+  --z-index-sticky: var(--z-sticky);
+  --z-index-header: var(--z-header);
+  --z-index-overlay: var(--z-overlay);
+  --z-index-modal: var(--z-modal);
+  --z-index-popover: var(--z-popover);
+  --z-index-toast: var(--z-toast);
+  --z-index-tooltip: var(--z-tooltip);
+
+  /* ── Motion ────────────────────────────────────────────────────────── */
+  --animate-duration-instant: var(--duration-instant);
+  --ease-standard: var(--ease-standard-value);
+  --ease-enter: var(--ease-enter-value);
+  --ease-exit: var(--ease-exit-value);
+
+  /* ── Type families ─────────────────────────────────────────────────── */
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --font-serif: var(--font-family-sans);
+  --font-heading: var(--font-family-heading);
+}
+
+/* ══ TYPE ROLES ════════════════════════════════════════════════════════
+ *
+ * A component asks for a role; it never asks for a size. Each role fixes
+ * family, size, line height, weight and tracking together, because those five
+ * are one decision (docs/TYPOGRAPHY.md).
+ *
+ * `pnpm check:tokens` rejects text-lg, font-bold, tracking-tight and
+ * text-[15px] outside src/components/ui. If a design needs something no role
+ * provides, add a role here.
+ */
+
+/*
+ * Weights here are LIGHT, and tracking is normal.
+ *
+ * Measured from the reference design: its h1 is 54px at weight 300, its
+ * section headings 32–44px at weight 400, and letter-spacing is `normal`
+ * throughout. The earlier scale used 600 with negative tracking, which is
+ * why the site read as dense and corporate rather than open and editorial —
+ * the single biggest difference between the two, and it is typographic
+ * rather than chromatic.
+ */
+@utility type-display {
+  font-family: var(--font-family-heading);
+  font-size: clamp(2.5rem, 1.5rem + 4.4vw, 3.6rem);
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: normal;
+}
+
+@utility type-h1 {
+  font-family: var(--font-family-heading);
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 2.75rem);
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: normal;
+}
+
+@utility type-h2 {
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+@utility type-h3 {
+  font-family: var(--font-family-heading);
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+@utility type-h4 {
+  font-family: var(--font-family-heading);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+@utility type-lead {
+  font-family: var(--font-family-sans);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+@utility type-body {
+  font-family: var(--font-family-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+@utility type-body-sm {
+  font-family: var(--font-family-sans);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+@utility type-label {
+  font-family: var(--font-family-sans);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+@utility type-caption {
+  font-family: var(--font-family-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+@utility type-overline {
+  font-family: var(--font-family-sans);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Status and record-state chips. Their own role because they are the most
+ * frequently rendered text on a specification catalogue, and they must line up
+ * with the mono figures beside them in a table row. */
+@utility type-chip {
+  font-family: var(--font-family-sans);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Strain designations, subtypes, accessions, lot numbers, titers. Tabular
+ * figures are not optional here: a misread titer is a ruined experiment. */
+@utility type-mono {
+  font-family: var(--font-family-mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* The reference design sets its statistics very large and very light. */
+@utility type-stat {
+  font-family: var(--font-family-heading);
+  font-size: clamp(2.75rem, 2rem + 3.4vw, 4.5rem);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The editorial container, at a real reading measure. */
+@utility type-prose {
+  font-family: var(--font-family-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  font-weight: 400;
+  max-width: var(--layout-prose);
+}
+
+/* ══ DISPLAY GRADIENTS ═════════════════════════════════════════════════
+ *
+ * A gradient run through heading text, as the reference design does.
+ *
+ * Both stops are measured: the light end is --teal-650 at 5.10:1 on white,
+ * not a decorative pale blue. A gradient whose light end fails contrast is
+ * the obvious way to get this wrong, and check:contrast measures the stops
+ * rather than the gradient, so the discipline has to live here.
+ *
+ * `background-clip: text` is invisible to a screen reader — the text is still
+ * text — but it does disappear in forced-colors mode, so the fallback colour
+ * is set first and the clip only applies where it is supported.
+ */
+@utility text-gradient {
+  color: var(--navy-800);
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    background-image: var(--gradient-heading);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
+@utility text-gradient-on-dark {
+  color: var(--fg-on-dark);
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    background-image: var(--gradient-heading-on-dark);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
+@utility bg-wash {
+  background-image: var(--gradient-wash);
+}
+
+@utility bg-wash-soft {
+  background-image: var(--gradient-wash-soft);
+}
+
+@utility bg-card-wash {
+  background-image: var(--gradient-card);
+}
+
+/* ══ SCROLL REVEAL ═════════════════════════════════════════════════════
+ *
+ * Sections arrive as the page scrolls, as the reference design does. The
+ * element starts offset and transparent, and `data-revealed` releases it.
+ *
+ * Three things keep it honest:
+ *   - Reduced motion collapses every duration globally (see the base layer),
+ *     so this becomes an instant appearance rather than a disabled feature.
+ *   - Content is in the DOM and readable regardless; this is presentation.
+ *   - If JavaScript never runs, `.reveal` without the attribute would hide
+ *     content, so the initial state is applied by script, not by CSS.
+ */
+@utility reveal {
+  transition:
+    opacity var(--duration-reveal) ease-in-out,
+    transform var(--duration-reveal) var(--ease-enter-value);
+}
+
+/* ══ LAYOUT HELPERS ════════════════════════════════════════════════════ */
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--layout-content-max);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+@utility section-y {
+  padding-block: var(--layout-section-y);
+}
+
+/* A scrim for text over photography. check:contrast measures the pair. */
+@utility bg-image-scrim {
+  background-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--image-scrim) 100%
+  );
+}
+
+/* ══ BASE ══════════════════════════════════════════════════════════════ */
+
+@layer base {
+  * {
+    border-color: var(--border-default);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--fg-primary);
+    font-family: var(--font-family-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  /* Inline emphasis inside a type role, so a component never reaches for
+   * font-medium on top of its role. */
+  strong,
+  b {
+    font-weight: 600;
+  }
+
+  ::selection {
+    background-color: var(--text-selection);
+    color: var(--fg-primary);
+  }
+
+  /* One focus treatment, everywhere, including on navy grounds. */
+  :focus-visible {
+    outline: var(--border-width-emphasis) solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  [data-ground='dark'] :focus-visible {
+    outline-color: var(--fg-on-dark);
+  }
+
+  /* Scientific identifiers must never reflow ambiguously. */
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Reduced motion is handled once, here. A component that writes its own
+   * prefers-reduced-motion block has usually got it wrong (docs/MOTION.md). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

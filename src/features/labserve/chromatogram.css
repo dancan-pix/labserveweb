@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: no-preference) {
+  .labserve-trace {
+    animation: labserve-scroll var(--duration-chromatogram) linear infinite;
+  }
+
+  .labserve-chromatogram[data-paused='true'] .labserve-trace {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes labserve-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labserve-marker {
+    display: none;
+  }
+}

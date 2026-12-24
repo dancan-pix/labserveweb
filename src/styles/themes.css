@@ -1,0 +1,305 @@
+/* src/styles/themes.css
+ *
+ * LAYER 2 — SEMANTIC TOKENS. The source of truth for meaning.
+ *
+ * Every token here says what a colour is FOR, never what it looks like.
+ * Components use these names through the utilities generated in globals.css,
+ * and never reach past them to a ramp — `pnpm check:tokens` enforces it.
+ *
+ * ONE PALETTE. There is no dark mode and no theme switcher (docs/DECISIONS.md
+ * ADR-003). `data-contrast="high"` is a preference, not a second palette, and
+ * is handled by a single block at the end of this file.
+ *
+ * Dark GROUNDS are a different thing from a dark THEME: the site uses deep
+ * navy bands with light text, as the design direction asks, and they have
+ * their own tokens (`--surface-dark*`, `--fg-on-dark*`) inside the one
+ * palette.
+ *
+ * Every pair below is measured by `pnpm check:contrast`, which resolves the
+ * real CSS. Change a value and rerun it; the matrix in
+ * docs/COLORS_AND_THEMES.md §7 is that script's output.
+ */
+
+:root,
+[data-theme='client-light'] {
+  color-scheme: light;
+
+  /* ── Surfaces ──────────────────────────────────────────────────────── */
+  /* frame → chrome → canvas → base → card → elevated → overlay. Separated by
+   * lightness and a hairline; shadows are for floating things only. */
+  --surface-frame: var(--mist-150);
+  --surface-chrome: var(--mist-50);
+  --surface-canvas: #ffffff;
+  --surface-base: #ffffff;
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-overlay: #ffffff;
+  --surface-header: #ffffff;
+  /* A dedicated token so the sticky header can be translucent without an
+   * opacity modifier on a semantic colour, which the token lint rejects. */
+  --surface-sticky: color-mix(in srgb, #ffffff 88%, transparent);
+  --surface-inset: var(--mist-75);
+  --surface-hover: var(--mist-100);
+  --surface-selected: var(--navy-50);
+  --surface-disabled: var(--slate-100);
+  --surface-stripe: var(--mist-50);
+
+  /* Deep grounds. The design direction's navy bands, inside the one palette. */
+  --surface-dark: var(--navy-900);
+  --surface-dark-raised: var(--navy-800);
+  --surface-dark-inset: var(--navy-950);
+
+  /* ── Text ──────────────────────────────────────────────────────────── */
+  --fg-primary: var(--navy-900);
+  --fg-secondary: var(--slate-700);
+  --fg-muted: var(--slate-650);
+  --fg-disabled: var(--slate-500);
+  --fg-inverse: #ffffff;
+  --fg-link: var(--navy-700);
+  --fg-link-hover: var(--navy-800);
+  --fg-accent: var(--teal-700);
+  /* On a navy ground. */
+  --fg-on-dark: #ffffff;
+  --fg-on-dark-secondary: var(--navy-200);
+  --fg-on-dark-muted: var(--navy-300);
+  --fg-on-dark-accent: var(--teal-300);
+  /* On photography, which always carries a scrim beneath it. */
+  --fg-on-image: #ffffff;
+
+  /* ── Borders ───────────────────────────────────────────────────────── */
+  --border-default: var(--slate-200);
+  --border-subtle: var(--mist-150);
+  --border-divider: var(--slate-200);
+  --border-strong: var(--slate-400);
+  --border-input: var(--slate-400);
+  /* Checkbox, radio, switch. Held at ≥3:1 against card, canvas AND hover
+   * (WCAG 1.4.11). The brief's gray cannot be this — it measures 2.26. */
+  --border-control: var(--slate-600);
+  --border-on-dark: color-mix(in srgb, #ffffff 24%, transparent);
+
+  /* ── Interaction ───────────────────────────────────────────────────── */
+  /* Primary is navy, not teal: navy carries a white label at 11.48:1, and the
+   * brief's teal cannot carry one at all (3.93). */
+  --action-primary: var(--navy-800);
+  --action-primary-hover: var(--navy-900);
+  --action-primary-fg: #ffffff;
+  --action-secondary: var(--mist-100);
+  --action-secondary-hover: var(--mist-150);
+  --action-secondary-fg: var(--navy-900);
+  /* The accent button is teal-700, not the brand teal — see §Brand vs meaning
+   * in docs/COLORS_AND_THEMES.md. The brand teal is a highlight, not a fill
+   * that carries text. */
+  --action-accent: var(--teal-700);
+  --action-accent-hover: var(--teal-800);
+  --action-accent-fg: #ffffff;
+  /* The highlight itself: rules, underlines, icon accents, chart marks. */
+  --accent-mark: var(--teal-600);
+  --accent-mark-subtle: var(--teal-100);
+
+  --focus-ring: var(--teal-700);
+  --text-selection: var(--navy-100);
+  --overlay-scrim: color-mix(in srgb, var(--navy-950) 55%, transparent);
+  --image-scrim: color-mix(in srgb, var(--navy-950) 62%, transparent);
+
+  /* ── Status ────────────────────────────────────────────────────────── */
+  /* Fills are the 650 step so white text on them clears 4.5:1; the 600 step
+   * does not, which is the kind of thing only a script catches. */
+  --status-success: var(--green-650);
+  --status-success-text: var(--green-700);
+  --status-success-subtle: var(--green-50);
+  --status-success-border: var(--green-300);
+
+  --status-warning: var(--amber-650);
+  --status-warning-text: var(--amber-700);
+  --status-warning-subtle: var(--amber-50);
+  --status-warning-border: var(--amber-300);
+
+  --status-error: var(--red-650);
+  --status-error-text: var(--red-700);
+  --status-error-subtle: var(--red-50);
+  --status-error-border: var(--red-300);
+
+  --status-info: var(--cyan-650);
+  --status-info-text: var(--cyan-700);
+  --status-info-subtle: var(--cyan-50);
+  --status-info-border: var(--cyan-300);
+
+  --status-neutral: var(--slate-650);
+  --status-neutral-text: var(--slate-700);
+  --status-neutral-subtle: var(--slate-50);
+  --status-neutral-border: var(--slate-300);
+
+  --status-on-fill: #ffffff;
+
+  /* ── Record state ──────────────────────────────────────────────────── */
+  /* The three things this site describes (docs/DATA_MODEL.md §6). They are a
+   * SEPARATE family from status on purpose: "in development" is not a
+   * warning, and "released" is not a success message. A visitor reading an
+   * amber chip has been told something untrue about risk. */
+  --state-library: var(--slate-650);
+  --state-library-text: var(--slate-700);
+  --state-library-subtle: var(--slate-50);
+  --state-library-border: var(--slate-300);
+
+  --state-development: var(--cyan-650);
+  --state-development-text: var(--cyan-700);
+  --state-development-subtle: var(--cyan-50);
+  --state-development-border: var(--cyan-300);
+
+  --state-released: var(--green-650);
+  --state-released-text: var(--green-700);
+  --state-released-subtle: var(--green-50);
+  --state-released-border: var(--green-300);
+
+  --state-on-fill: #ffffff;
+
+  /* ── Data visualisation ────────────────────────────────────────────── */
+  --data-1: var(--navy-700);
+  --data-2: var(--teal-650);
+  --data-3: var(--amber-650);
+  --data-4: var(--cyan-700);
+  --data-5: var(--green-650);
+  --data-6: var(--navy-600);
+  --data-7: var(--red-650);
+  --data-8: var(--slate-650);
+
+  /* ── Display gradients ─────────────────────────────────────────────── */
+  /* The reference design puts a light-to-dark gradient through its display
+   * headings. Ours runs teal → navy, and BOTH stops are text-safe on white:
+   * --teal-650 measures 5.10 and --navy-900 14.30. A gradient heading whose
+   * light end fails contrast is the obvious way to get this wrong, so the
+   * light end is a measured token rather than a pretty colour. */
+  /* ── The hero wave ─────────────────────────────────────────────────
+   *
+   * Three particle sheets. The first two are mixed against each other by
+   * depth, so the ribbon shifts from navy in the folds to teal along the
+   * lit tangent; the third is a faint rear layer that gives the surface
+   * somewhere to recede to.
+   *
+   * They live here rather than in the component because a canvas cannot use
+   * a utility class, and a colour written into a .tsx file is exactly what
+   * check-tokens exists to catch.
+   */
+  --wave-navy-deep: var(--navy-800);
+  --wave-navy-mid: var(--navy-650);
+  --wave-navy-soft: var(--navy-400);
+  --wave-teal-deep: var(--teal-700);
+  --wave-teal-mid: var(--teal-600);
+  --wave-teal-soft: var(--teal-300);
+
+  --gradient-heading: linear-gradient(
+    100deg,
+    var(--teal-650) 0%,
+    var(--navy-800) 45%,
+    var(--navy-900) 100%
+  );
+  --gradient-heading-on-dark: linear-gradient(
+    100deg,
+    var(--teal-300) 0%,
+    var(--navy-100) 60%,
+    #ffffff 100%
+  );
+  /* The lightest tint of the page ground, for hero and section washes. */
+  --gradient-wash: linear-gradient(180deg, var(--mist-50) 0%, #ffffff 55%);
+  --gradient-wash-soft: radial-gradient(
+    120% 80% at 80% 0%,
+    var(--mist-75) 0%,
+    #ffffff 60%
+  );
+  /* A card wash, for the feature card the reference design fills with a
+   * flowing light gradient. */
+  --gradient-card: linear-gradient(
+    140deg,
+    #ffffff 0%,
+    var(--mist-50) 55%,
+    var(--mist-100) 100%
+  );
+
+  /* ── Gradients. Decorative only; text never sits directly on one. ──── */
+  --gradient-depth: linear-gradient(
+    160deg,
+    var(--navy-900) 0%,
+    var(--navy-800) 100%
+  );
+  --gradient-page: linear-gradient(180deg, var(--mist-50) 0%, #ffffff 60%);
+  --gradient-accent: linear-gradient(
+    90deg,
+    var(--teal-700) 0%,
+    var(--navy-800) 100%
+  );
+}
+
+/* ── The shadcn raw-variable contract ──────────────────────────────────
+ *
+ * src/components/ui is generated against shadcn's variable names. Rather than
+ * rewrite those files, the names are re-pointed at this system, so a
+ * regenerated component is themed correctly the moment it lands.
+ */
+:root {
+  --background: var(--surface-canvas);
+  --foreground: var(--fg-primary);
+  --card: var(--surface-card);
+  --card-foreground: var(--fg-primary);
+  --popover: var(--surface-overlay);
+  --popover-foreground: var(--fg-primary);
+  --primary: var(--action-primary);
+  --primary-foreground: var(--action-primary-fg);
+  --secondary: var(--action-secondary);
+  --secondary-foreground: var(--action-secondary-fg);
+  --muted: var(--surface-inset);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--surface-hover);
+  --accent-foreground: var(--fg-primary);
+  --destructive: var(--status-error);
+  --destructive-foreground: var(--status-on-fill);
+  --border: var(--border-default);
+  --input: var(--border-input);
+  --ring: var(--focus-ring);
+
+  --chart-1: var(--data-1);
+  --chart-2: var(--data-2);
+  --chart-3: var(--data-3);
+  --chart-4: var(--data-4);
+  --chart-5: var(--data-5);
+
+  --sidebar: var(--surface-chrome);
+  --sidebar-foreground: var(--fg-primary);
+  --sidebar-primary: var(--action-primary);
+  --sidebar-primary-foreground: var(--action-primary-fg);
+  --sidebar-accent: var(--surface-hover);
+  --sidebar-accent-foreground: var(--fg-primary);
+  --sidebar-border: var(--border-default);
+  --sidebar-ring: var(--focus-ring);
+
+  --radius: var(--radius-lg-value);
+}
+
+/* ── High contrast ─────────────────────────────────────────────────────
+ *
+ * A preference, not a palette. Raises every boundary to the control border,
+ * promotes muted text to secondary, and takes the decorative hairlines out of
+ * the "nearly invisible" range. One block, because there is one palette.
+ */
+@media (prefers-contrast: more) {
+  :root:not([data-contrast='normal']) {
+    --border-default: var(--border-control);
+    --border-subtle: var(--border-control);
+    --border-divider: var(--border-control);
+    --border-input: var(--border-control);
+    --border-strong: var(--slate-800);
+    --fg-muted: var(--slate-700);
+    --fg-on-dark-muted: var(--navy-200);
+    --border-on-dark: color-mix(in srgb, #ffffff 60%, transparent);
+  }
+}
+
+:root[data-contrast='high'] {
+  --border-default: var(--border-control);
+  --border-subtle: var(--border-control);
+  --border-divider: var(--border-control);
+  --border-input: var(--border-control);
+  --border-strong: var(--slate-800);
+  --fg-muted: var(--slate-700);
+  --fg-on-dark-muted: var(--navy-200);
+  --border-on-dark: color-mix(in srgb, #ffffff 60%, transparent);
+}
