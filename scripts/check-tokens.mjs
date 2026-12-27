@@ -66,7 +66,7 @@ const RULES = [
   {
     id: 'primitive-ramp',
     re: new RegExp(
-      `${B}(bg|text|border|ring|from|via|to|fill|stroke|divide|outline|decoration)-(navy|teal|slate|mist|red|green|amber|cyan)-[0-9]{2,3}\\b`
+      `${B}(bg|text|border|ring|from|via|to|fill|stroke|divide|outline|decoration)-(sky|graphite|mist|red|green|amber|cyan)-[0-9]{2,3}\\b`
     ),
     message:
       'Primitive colour ramp. Components use semantic tokens only (surface-*, fg-*, border-*, status, state) — docs/COLORS_AND_THEMES.md §4.',
@@ -74,7 +74,7 @@ const RULES = [
   {
     id: 'tailwind-palette',
     re: new RegExp(
-      `${B}(bg|text|border|ring|from|via|to|fill|stroke)-(gray|zinc|neutral|stone|orange|yellow|lime|emerald|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\\b`
+      `${B}(bg|text|border|ring|from|via|to|fill|stroke)-(gray|slate|teal|zinc|neutral|stone|orange|yellow|lime|emerald|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\\b`
     ),
     message:
       "Tailwind's default palette is switched off; this renders unstyled. Use a token.",

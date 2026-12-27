@@ -12,6 +12,12 @@ export const labserve = {
   instruments: '/services/instruments',
   consulting: '/services/consulting',
   power: '/services/power-quality',
+  qualification: '/services/qualification',
+  compliance: '/services/compliance',
+  plans: '/services/plans',
+  industries: '/industries',
+  faq: '/faq',
+  area: '/service-area',
   name: 'LabServe Consulting',
   tagline: 'Instrument service and consulting for analytical labs.',
   description:
@@ -21,6 +27,8 @@ export const labserve = {
     process.env.NEXT_PUBLIC_LABSERVE_PORTAL_URL || 'http://127.0.0.1:3100/'
   ).href,
 };
+
+export const telHref = 'tel:' + labserve.phone.replaceAll(' ', '');
 
 export type LabNavItem = {
   label: string;
@@ -36,12 +44,40 @@ export const labserveNav: LabNavItem[] = [
     description:
       'Support for your instruments, staff and laboratory infrastructure.',
     children: [
+      {
+        label: 'Instrument service',
+        href: labserve.instruments,
+        description: 'Repair, maintenance and installation for GC, LC and MS',
+      },
+      {
+        label: 'Qualification',
+        href: labserve.qualification,
+        description: 'Independent IQ, OQ and PQ across manufacturers',
+      },
+      {
+        label: 'Compliance & validation',
+        href: labserve.compliance,
+        description: 'ISO 17025, ELAP and GMP readiness, method validation',
+      },
+      {
+        label: 'Consulting & training',
+        href: labserve.consulting,
+        description: 'Lab startup, workflow, automation and staff training',
+      },
+      {
+        label: 'Service plans',
+        href: labserve.plans,
+        description: 'Subscription, annual, project or block hours',
+      },
+      {
+        label: 'Power quality & UPS',
+        href: labserve.power,
+        description: 'Backup and conditioned power for instruments',
+      },
       { label: 'All services', href: labserve.services },
-      { label: 'Instrument service', href: labserve.instruments },
-      { label: 'Consulting & training', href: labserve.consulting },
-      { label: 'Power quality & UPS', href: labserve.power },
     ],
   },
+  { label: 'Industries', href: labserve.industries },
   { label: 'Water testing', href: labserve.testing },
   { label: 'About', href: labserve.about },
   { label: 'Resources', href: labserve.resources },
@@ -61,7 +97,4 @@ export const labserveLinks = {
     },
     { label: 'X', href: 'https://twitter.com/the_labserve' },
   ],
-  legal: 'https://labserve.consulting/legal/',
-  privacy: 'https://labserve.consulting/professional-privacy-policy/',
-  terms: 'https://labserve.consulting/terms-and-conditions/',
 };

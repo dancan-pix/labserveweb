@@ -8,7 +8,7 @@ export function SkipLink() {
   return (
     <a
       href='#main-content'
-      className='type-label focus-visible:z-tooltip focus-visible:bg-surface-elevated focus-visible:text-fg sr-only rounded-md focus-visible:not-sr-only focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:px-4 focus-visible:py-3 focus-visible:shadow-lg'
+      className='type-label focus-visible:z-tooltip focus-visible:bg-surface-elevated focus-visible:text-fg focus-visible:shadow-floating sr-only rounded-md focus-visible:not-sr-only focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:px-4 focus-visible:py-3'
     >
       Skip to main content
     </a>

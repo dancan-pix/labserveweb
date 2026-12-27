@@ -1,15 +1,19 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { enquiryText } from '@/config/enquiries';
 import { requestSchema } from './requests';
 
 export function ContactForm({ booking = false }: { booking?: boolean }) {
   const id = useId();
   const summary = useRef<HTMLDivElement>(null);
+  const message = useRef<HTMLTextAreaElement>(null);
+  const started = useRef('');
   const [slots, setSlots] = useState<string[]>([]);
   const [loading, setLoading] = useState(booking);
   const [errors, setErrors] = useState<Record<string, string[] | undefined>>(
@@ -42,6 +46,17 @@ export function ContactForm({ booking = false }: { booking?: boolean }) {
       });
     return () => controller.abort();
   }, [booking, refresh]);
+
+  // Start the message from what the visitor was reading. Anything they have
+  // typed themselves is left alone.
+  useEffect(() => {
+    const about = new URLSearchParams(window.location.search).get('about');
+    const text = about ? enquiryText(about) : undefined;
+    const box = message.current;
+    if (!text || !box || box.value !== started.current) return;
+    box.value = text;
+    started.current = text;
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -117,7 +132,7 @@ export function ContactForm({ booking = false }: { booking?: boolean }) {
               {booking ? 'Consultation reserved' : 'Message saved'}
             </AlertTitle>
             <AlertDescription>
-              {receipt.slot && <p>{receipt.slot} Eastern time · 1 hour</p>}
+              {receipt.slot && <p>{receipt.slot} Eastern time, one hour</p>}
               <p>Reference {receipt.reference}</p>
               <p>Saved in the local LabServe inbox. No email was sent.</p>
             </AlertDescription>
@@ -146,7 +161,7 @@ export function ContactForm({ booking = false }: { booking?: boolean }) {
           {booking && (
             <div className='flex flex-col gap-2'>
               <label htmlFor={id + '-slot'} className='type-label'>
-                Consultation time · Eastern time
+                Consultation time (Eastern)
               </label>
               <select
                 {...field('slot')}
@@ -207,7 +222,7 @@ export function ContactForm({ booking = false }: { booking?: boolean }) {
             </label>
           </div>
           <label className='type-label flex flex-col gap-2'>
-            Organisation (optional)
+            Organization (optional)
             <Input
               {...field('organization')}
               autoComplete='organization'
@@ -219,8 +234,9 @@ export function ContactForm({ booking = false }: { booking?: boolean }) {
             How can we help?
             <Textarea
               {...field('message')}
+              ref={message}
               required
-              rows={5}
+              rows={7}
               maxLength={3000}
             />
             {error('message')}
@@ -242,6 +258,16 @@ export function ContactForm({ booking = false }: { booking?: boolean }) {
                 ? 'Reserve consultation'
                 : 'Send message'}
           </Button>
+          <p className='type-body-sm text-fg-muted'>
+            Read how LabServe handles your details in the{' '}
+            <Link
+              href='/policies/privacy'
+              className='text-fg-link underline underline-offset-4'
+            >
+              privacy policy
+            </Link>
+            .
+          </p>
         </form>
       )}
     </div>

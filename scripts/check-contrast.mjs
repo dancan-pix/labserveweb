@@ -11,9 +11,9 @@
  * would. Checking a hand-maintained list of hex values instead would pass
  * happily while the site shipped something else.
  *
- * Why this exists at all: the brief's teal measures 3.93:1 on white, so it
- * cannot carry text or a white label. A palette built from it has to earn its
- * accessible steps, and only a measurement can prove it did. Any new pair goes
+ * Why this exists at all: LabServe's primary measures 1.2:1 on white, so it
+ * cannot carry text there. A palette built from it has to earn its accessible
+ * steps, and only a measurement can prove it did. Any new pair goes
  * in PAIRS below — docs/COLORS_AND_THEMES.md §8.
  *
  * No dependencies.
@@ -270,7 +270,6 @@ const PAIRS = [
     '--action-accent-hover',
     4.5,
   ],
-  ['Accent fill / canvas', '--action-accent', '--surface-canvas', 3],
   ['Accent mark / canvas', '--accent-mark', '--surface-canvas', 3],
 
   ['Focus ring / canvas', '--focus-ring', '--surface-canvas', 3],
@@ -331,6 +330,20 @@ const PAIRS = [
   ['On-fill / released fill', '--state-on-fill', '--state-released', 4.5],
 
   ['Text on image / scrim over dark', '--fg-on-image', '--image-scrim', 4.5],
+
+  ['Frame / canvas', '--border-frame', '--surface-canvas', 3],
+  ['Frame / brand field', '--border-frame', '--surface-brand', 3],
+  ['Text / brand field', '--fg-primary', '--surface-brand', 4.5],
+  ['Secondary text / brand field', '--fg-secondary', '--surface-brand', 4.5],
+  ['Link / brand field', '--fg-link', '--surface-brand', 4.5],
+  ['Accent button / label', '--action-accent-fg', '--action-accent', 4.5],
+  [
+    'Accent button hover / label',
+    '--action-accent-fg',
+    '--action-accent-hover',
+    4.5,
+  ],
+  ['Accent button / dark ground', '--action-accent', '--surface-dark', 3],
 
   ['Data 1 / canvas', '--data-1', '--surface-canvas', 3],
   ['Data 2 / canvas', '--data-2', '--surface-canvas', 3],

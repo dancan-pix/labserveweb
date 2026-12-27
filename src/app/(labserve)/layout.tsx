@@ -4,7 +4,6 @@ import { SkipLink } from '@/components/app-shell/skip-link';
 
 export const metadata = {
   title: { absolute: 'LabServe Consulting' },
-  robots: { index: false, follow: false },
   applicationName: 'LabServe Consulting',
 };
 

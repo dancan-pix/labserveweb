@@ -4,17 +4,9 @@ import { useEffect, useRef, type ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
 
-type Direction = 'up' | 'left' | 'right';
-
-const offsets: Record<Direction, string> = {
-  up: 'translate3d(0, var(--motion-reveal-distance), 0)',
-  left: 'translate3d(calc(var(--motion-reveal-distance) * -2), 0, 0)',
-  right: 'translate3d(calc(var(--motion-reveal-distance) * 2), 0, 0)',
-};
-
 /**
- * Reveals its children as they scroll into view — the reference design's
- * sections arriving from the left and the right.
+ * Lifts its children into place as they scroll into view. Always upwards: a
+ * sideways entrance can push the page wider than the window.
  *
  * Three decisions keep this from becoming the usual accessibility problem:
  *
@@ -34,13 +26,11 @@ const offsets: Record<Direction, string> = {
  */
 export function Reveal({
   children,
-  direction = 'up',
   delay = 0,
   className,
   as: Tag = 'div',
 }: {
   children: ReactNode;
-  direction?: Direction;
   /** Stagger, in milliseconds. Four items is the sensible maximum. */
   delay?: number;
   className?: string;
@@ -58,12 +48,8 @@ export function Reveal({
     if (reduced || typeof IntersectionObserver === 'undefined') return;
 
     element.style.opacity = '0';
-    // A sideways reveal on a narrow screen pushes the element past the
-    // viewport and gives the document a horizontal scrollbar — which is a
-    // 320px-reflow failure, not a stylistic quibble. Below the `sm`
-    // breakpoint everything rises instead.
-    const narrow = window.innerWidth < 640;
-    element.style.transform = offsets[narrow ? 'up' : direction];
+    element.style.transform =
+      'translate3d(0, var(--motion-reveal-distance), 0)';
 
     const observer = new IntersectionObserver(
       entries => {
@@ -81,7 +67,7 @@ export function Reveal({
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [direction, delay]);
+  }, [delay]);
 
   return (
     <Tag ref={ref as never} className={cn('reveal', className)}>

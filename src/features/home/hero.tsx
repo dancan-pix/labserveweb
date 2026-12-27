@@ -1,42 +1,45 @@
-import { DisplayHeading } from '@/components/shared/display-heading';
 import { LinkButton } from '@/components/custom/link-button';
+import { DisplayHeading } from '@/components/shared/display-heading';
+import { MediaFrame } from '@/components/shared/media-frame';
 import { Container } from '@/components/shared/section';
 import { labserve } from '@/config/labserve';
-import { Chromatogram } from '@/features/labserve/chromatogram';
+import { enquiryHref } from '@/config/enquiries';
+import { ServiceTrace } from '@/features/home/service-trace';
 
 export function HomeHero() {
   return (
-    <section className='bg-wash-soft'>
-      <Container className='grid items-center gap-8 py-8 lg:grid-cols-2 lg:gap-12 lg:py-10'>
-        <div className='flex flex-col items-start gap-4'>
-          <p className='type-overline text-fg-accent'>
-            LabServe Consulting · Albany, New York
-          </p>
-          <DisplayHeading as='h1' size='h1' align='start'>
-            {labserve.tagline}
+    <section className='bg-surface-brand overflow-hidden'>
+      <Container className='grid items-center gap-10 pt-10 pb-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:pt-16'>
+        <div className='flex flex-col items-start gap-6'>
+          <DisplayHeading as='h1' size='display' align='start'>
+            When an instrument stops, your lab shouldn’t.
           </DisplayHeading>
-          <p className='type-lead text-fg-secondary'>{labserve.description}</p>
+          <p className='type-lead text-fg-secondary max-w-prose'>
+            LabServe repairs, maintains and qualifies GC, LC and mass
+            spectrometry systems across New York and the Northeast. Tell us what
+            happened and start with free remote troubleshooting.
+          </p>
           <div className='flex flex-wrap gap-3'>
-            <LinkButton href={labserve.booking} size='lg'>
+            <LinkButton href={enquiryHref('repair')} size='lg'>
+              Get help with an instrument
+            </LinkButton>
+            <LinkButton href={labserve.booking} size='lg' variant='outline'>
               Book a free consultation
             </LinkButton>
-            <LinkButton
-              href={labserve.testingRequests}
-              size='lg'
-              variant='outline'
-            >
-              Request testing
-            </LinkButton>
           </div>
-          <a
-            className='type-label text-fg-link hover:underline'
-            href={labserve.contact}
-          >
-            Need a repair? Contact instrument support
-          </a>
         </div>
-        <Chromatogram />
+        <div className='frame overflow-hidden'>
+          <MediaFrame
+            id='home-hero'
+            preload
+            ratio='5 / 4'
+            sizes='(min-width: 64rem) 40rem, 100vw'
+            className='rounded-none'
+            imageClassName='object-[72%_center]'
+          />
+        </div>
       </Container>
+      <ServiceTrace />
     </section>
   );
 }

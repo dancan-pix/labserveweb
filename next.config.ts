@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next';
 
+import { legacyRedirects } from './src/config/redirects';
+
 /**
  * Next.js configuration.
  *
@@ -24,6 +26,9 @@ const nextConfig: NextConfig = {
         as: '*.css',
       },
     },
+  },
+  async redirects() {
+    return legacyRedirects;
   },
   async headers() {
     return [

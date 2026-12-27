@@ -11,7 +11,7 @@
  * is handled by a single block at the end of this file.
  *
  * Dark GROUNDS are a different thing from a dark THEME: the site uses deep
- * navy bands with light text, as the design direction asks, and they have
+ * graphite bands with light text, as the design direction asks, and they have
  * their own tokens (`--surface-dark*`, `--fg-on-dark*`) inside the one
  * palette.
  *
@@ -40,66 +40,72 @@
   --surface-sticky: color-mix(in srgb, #ffffff 88%, transparent);
   --surface-inset: var(--mist-75);
   --surface-hover: var(--mist-100);
-  --surface-selected: var(--navy-50);
-  --surface-disabled: var(--slate-100);
+  --surface-selected: var(--sky-50);
+  --surface-disabled: var(--graphite-100);
   --surface-stripe: var(--mist-50);
 
-  /* Deep grounds. The design direction's navy bands, inside the one palette. */
-  --surface-dark: var(--navy-900);
-  --surface-dark-raised: var(--navy-800);
-  --surface-dark-inset: var(--navy-950);
+  /* Deep grounds. The design direction's graphite bands, inside the one palette. */
+  --surface-dark: var(--graphite-900);
+  --surface-dark-raised: var(--graphite-800);
+  --surface-dark-inset: var(--graphite-950);
+
+  /* The brand field: LabServe primary, the ground of the logo. Text on it is
+   * always --fg-primary or --fg-secondary. */
+  --surface-brand: var(--sky-200);
+  --surface-brand-soft: var(--sky-100);
 
   /* ── Text ──────────────────────────────────────────────────────────── */
-  --fg-primary: var(--navy-900);
-  --fg-secondary: var(--slate-700);
-  --fg-muted: var(--slate-650);
-  --fg-disabled: var(--slate-500);
+  --fg-primary: var(--graphite-900);
+  --fg-secondary: var(--graphite-700);
+  --fg-muted: var(--graphite-600);
+  --fg-disabled: var(--graphite-500);
   --fg-inverse: #ffffff;
-  --fg-link: var(--navy-700);
-  --fg-link-hover: var(--navy-800);
-  --fg-accent: var(--teal-700);
-  /* On a navy ground. */
+  --fg-link: var(--sky-700);
+  --fg-link-hover: var(--sky-800);
+  --fg-accent: var(--sky-700);
+  /* On a dark ground. */
   --fg-on-dark: #ffffff;
-  --fg-on-dark-secondary: var(--navy-200);
-  --fg-on-dark-muted: var(--navy-300);
-  --fg-on-dark-accent: var(--teal-300);
+  --fg-on-dark-secondary: var(--graphite-200);
+  --fg-on-dark-muted: var(--graphite-300);
+  --fg-on-dark-accent: var(--sky-200);
   /* On photography, which always carries a scrim beneath it. */
   --fg-on-image: #ffffff;
 
   /* ── Borders ───────────────────────────────────────────────────────── */
-  --border-default: var(--slate-200);
+  --border-default: var(--graphite-200);
   --border-subtle: var(--mist-150);
-  --border-divider: var(--slate-200);
-  --border-strong: var(--slate-400);
-  --border-input: var(--slate-400);
+  --border-divider: var(--graphite-200);
+  --border-strong: var(--graphite-400);
+  --border-input: var(--graphite-400);
   /* Checkbox, radio, switch. Held at ≥3:1 against card, canvas AND hover
-   * (WCAG 1.4.11). The brief's gray cannot be this — it measures 2.26. */
-  --border-control: var(--slate-600);
+   * (WCAG 1.4.11).  */
+  --border-control: var(--graphite-600);
+  /* The logo's frame, for the one picture on a page that leads. */
+  --border-frame: var(--graphite-600);
+  --border-on-brand: color-mix(in srgb, var(--graphite-900) 18%, transparent);
   --border-on-dark: color-mix(in srgb, #ffffff 24%, transparent);
 
   /* ── Interaction ───────────────────────────────────────────────────── */
-  /* Primary is navy, not teal: navy carries a white label at 11.48:1, and the
-   * brief's teal cannot carry one at all (3.93). */
-  --action-primary: var(--navy-800);
-  --action-primary-hover: var(--navy-900);
+  /* Primary is graphite, which carries a white label easily. */
+  --action-primary: var(--graphite-800);
+  --action-primary-hover: var(--graphite-900);
   --action-primary-fg: #ffffff;
   --action-secondary: var(--mist-100);
   --action-secondary-hover: var(--mist-150);
-  --action-secondary-fg: var(--navy-900);
-  /* The accent button is teal-700, not the brand teal — see §Brand vs meaning
-   * in docs/COLORS_AND_THEMES.md. The brand teal is a highlight, not a fill
-   * that carries text. */
-  --action-accent: var(--teal-700);
-  --action-accent-hover: var(--teal-800);
-  --action-accent-fg: #ffffff;
+  --action-secondary-fg: var(--graphite-900);
+  /* The accent button is LabServe's primary with a graphite label. It is for
+   * dark and photographic grounds, where it is the brightest thing on them. */
+  --action-accent: var(--sky-200);
+  --action-accent-hover: var(--sky-300);
+  --action-accent-fg: var(--graphite-900);
   /* The highlight itself: rules, underlines, icon accents, chart marks. */
-  --accent-mark: var(--teal-600);
-  --accent-mark-subtle: var(--teal-100);
+  --accent-mark: var(--sky-600);
+  --accent-mark-subtle: var(--sky-200);
 
-  --focus-ring: var(--teal-700);
-  --text-selection: var(--navy-100);
-  --overlay-scrim: color-mix(in srgb, var(--navy-950) 55%, transparent);
-  --image-scrim: color-mix(in srgb, var(--navy-950) 62%, transparent);
+  --focus-ring: var(--sky-700);
+  --text-selection: var(--sky-200);
+  --overlay-scrim: color-mix(in srgb, var(--graphite-950) 55%, transparent);
+  --image-scrim: color-mix(in srgb, var(--graphite-950) 62%, transparent);
 
   /* ── Status ────────────────────────────────────────────────────────── */
   /* Fills are the 650 step so white text on them clears 4.5:1; the 600 step
@@ -124,10 +130,10 @@
   --status-info-subtle: var(--cyan-50);
   --status-info-border: var(--cyan-300);
 
-  --status-neutral: var(--slate-650);
-  --status-neutral-text: var(--slate-700);
-  --status-neutral-subtle: var(--slate-50);
-  --status-neutral-border: var(--slate-300);
+  --status-neutral: var(--graphite-650);
+  --status-neutral-text: var(--graphite-700);
+  --status-neutral-subtle: var(--graphite-50);
+  --status-neutral-border: var(--graphite-300);
 
   --status-on-fill: #ffffff;
 
@@ -136,10 +142,10 @@
    * SEPARATE family from status on purpose: "in development" is not a
    * warning, and "released" is not a success message. A visitor reading an
    * amber chip has been told something untrue about risk. */
-  --state-library: var(--slate-650);
-  --state-library-text: var(--slate-700);
-  --state-library-subtle: var(--slate-50);
-  --state-library-border: var(--slate-300);
+  --state-library: var(--graphite-650);
+  --state-library-text: var(--graphite-700);
+  --state-library-subtle: var(--graphite-50);
+  --state-library-border: var(--graphite-300);
 
   --state-development: var(--cyan-650);
   --state-development-text: var(--cyan-700);
@@ -154,51 +160,16 @@
   --state-on-fill: #ffffff;
 
   /* ── Data visualisation ────────────────────────────────────────────── */
-  --data-1: var(--navy-700);
-  --data-2: var(--teal-650);
+  --data-1: var(--sky-700);
+  --data-2: var(--graphite-600);
   --data-3: var(--amber-650);
   --data-4: var(--cyan-700);
   --data-5: var(--green-650);
-  --data-6: var(--navy-600);
+  --data-6: var(--sky-600);
   --data-7: var(--red-650);
-  --data-8: var(--slate-650);
+  --data-8: var(--graphite-650);
 
-  /* ── Display gradients ─────────────────────────────────────────────── */
-  /* The reference design puts a light-to-dark gradient through its display
-   * headings. Ours runs teal → navy, and BOTH stops are text-safe on white:
-   * --teal-650 measures 5.10 and --navy-900 14.30. A gradient heading whose
-   * light end fails contrast is the obvious way to get this wrong, so the
-   * light end is a measured token rather than a pretty colour. */
-  /* ── The hero wave ─────────────────────────────────────────────────
-   *
-   * Three particle sheets. The first two are mixed against each other by
-   * depth, so the ribbon shifts from navy in the folds to teal along the
-   * lit tangent; the third is a faint rear layer that gives the surface
-   * somewhere to recede to.
-   *
-   * They live here rather than in the component because a canvas cannot use
-   * a utility class, and a colour written into a .tsx file is exactly what
-   * check-tokens exists to catch.
-   */
-  --wave-navy-deep: var(--navy-800);
-  --wave-navy-mid: var(--navy-650);
-  --wave-navy-soft: var(--navy-400);
-  --wave-teal-deep: var(--teal-700);
-  --wave-teal-mid: var(--teal-600);
-  --wave-teal-soft: var(--teal-300);
-
-  --gradient-heading: linear-gradient(
-    100deg,
-    var(--teal-650) 0%,
-    var(--navy-800) 45%,
-    var(--navy-900) 100%
-  );
-  --gradient-heading-on-dark: linear-gradient(
-    100deg,
-    var(--teal-300) 0%,
-    var(--navy-100) 60%,
-    #ffffff 100%
-  );
+  /* ── Washes ────────────────────────────────────────────────────────── */
   /* The lightest tint of the page ground, for hero and section washes. */
   --gradient-wash: linear-gradient(180deg, var(--mist-50) 0%, #ffffff 55%);
   --gradient-wash-soft: radial-gradient(
@@ -213,19 +184,6 @@
     #ffffff 0%,
     var(--mist-50) 55%,
     var(--mist-100) 100%
-  );
-
-  /* ── Gradients. Decorative only; text never sits directly on one. ──── */
-  --gradient-depth: linear-gradient(
-    160deg,
-    var(--navy-900) 0%,
-    var(--navy-800) 100%
-  );
-  --gradient-page: linear-gradient(180deg, var(--mist-50) 0%, #ffffff 60%);
-  --gradient-accent: linear-gradient(
-    90deg,
-    var(--teal-700) 0%,
-    var(--navy-800) 100%
   );
 }
 
@@ -286,9 +244,12 @@
     --border-subtle: var(--border-control);
     --border-divider: var(--border-control);
     --border-input: var(--border-control);
-    --border-strong: var(--slate-800);
-    --fg-muted: var(--slate-700);
-    --fg-on-dark-muted: var(--navy-200);
+    --border-strong: var(--graphite-800);
+    --fg-muted: var(--graphite-700);
+    --fg-on-dark-muted: var(--graphite-200);
+    /* The logo's frame, for the one picture on a page that leads. */
+    --border-frame: var(--graphite-600);
+    --border-on-brand: color-mix(in srgb, var(--graphite-900) 18%, transparent);
     --border-on-dark: color-mix(in srgb, #ffffff 60%, transparent);
   }
 }
@@ -298,8 +259,11 @@
   --border-subtle: var(--border-control);
   --border-divider: var(--border-control);
   --border-input: var(--border-control);
-  --border-strong: var(--slate-800);
-  --fg-muted: var(--slate-700);
-  --fg-on-dark-muted: var(--navy-200);
+  --border-strong: var(--graphite-800);
+  --fg-muted: var(--graphite-700);
+  --fg-on-dark-muted: var(--graphite-200);
+  /* The logo's frame, for the one picture on a page that leads. */
+  --border-frame: var(--graphite-600);
+  --border-on-brand: color-mix(in srgb, var(--graphite-900) 18%, transparent);
   --border-on-dark: color-mix(in srgb, #ffffff 60%, transparent);
 }
