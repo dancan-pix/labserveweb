@@ -18,16 +18,20 @@ type SectionProps = ComponentProps<'section'> & {
   /**
    * The ground this section sits on.
    *
-   * `dark` is the design direction's navy band: it sets `data-ground='dark'`,
+   * `brand` is LabServe's primary, the field of the logo. Use it once on a
+   * page, for the section that matters most.
+   *
+   * `dark` is the graphite band: it sets `data-ground='dark'`,
    * which switches the focus ring to white and tells nested components which
    * foreground tokens to use. It is not a theme — there is one palette.
    */
-  ground?: 'canvas' | 'inset' | 'dark';
+  ground?: 'canvas' | 'inset' | 'brand' | 'dark';
 };
 
 const grounds = {
   canvas: 'bg-surface-canvas text-fg',
   inset: 'bg-surface-inset text-fg',
+  brand: 'bg-surface-brand text-fg',
   dark: 'bg-surface-dark text-fg-on-dark',
 } as const;
 

@@ -1,0 +1,153 @@
+/*
+ * Motion for the pages. Arrivals on scroll (`data-reveal`) are run by
+ * components/app-shell/motion-director.tsx; this file holds the rest.
+ *
+ *   .rise-children, .settle   the top of a page, on first paint
+ *   .card-lift, .lift         linked cards and buttons, on hover
+ *   html[data-scrolled]       the page has moved: the header lifts
+ *   .read-progress            how far down the page you are
+ *
+ * Print, and visitors who prefer reduced motion, get the finished page.
+ * This file is unlayered on purpose, so it wins over utility classes.
+ */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] {
+    scroll-behavior: smooth;
+  }
+
+  [data-step-line] {
+    transform-origin: top left;
+  }
+
+  /* ── The top of a page ──────────────────────────────────────────────── */
+  /* Moves and never fades: text that starts invisible counts as a slow page. */
+  @keyframes rise {
+    from {
+      translate: 0 1.5rem;
+    }
+  }
+  @keyframes settle {
+    from {
+      scale: 1.08;
+    }
+  }
+  .rise-children > * {
+    animation: rise var(--duration-reveal) var(--ease-enter-value) backwards;
+    animation-delay: calc(var(--rise-order, 0) * var(--motion-stagger-step));
+  }
+  .rise-children > :nth-child(2) {
+    --rise-order: 1;
+  }
+  .rise-children > :nth-child(3) {
+    --rise-order: 2;
+  }
+  .rise-children > :nth-child(n + 4) {
+    --rise-order: 3;
+  }
+  .settle img {
+    animation: settle var(--duration-draw) var(--ease-enter-value) backwards;
+  }
+
+  /* ── Answers open instead of appearing (where the browser can) ──────── */
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height var(--duration-enter) var(--ease-enter-value),
+        content-visibility var(--duration-enter) allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+
+  /* ── Hover ──────────────────────────────────────────────────────────── */
+  .card-lift [data-slot='media'] {
+    transition:
+      translate var(--duration-enter) var(--ease-standard-value),
+      box-shadow var(--duration-enter) var(--ease-standard-value);
+  }
+  .card-lift [data-slot='media'] img {
+    transition: scale var(--duration-reveal) var(--ease-standard-value);
+  }
+  .card-lift:is(:hover, :focus-within) [data-slot='media'] {
+    translate: 0 -0.375rem;
+    box-shadow: var(--shadow-floating-value);
+  }
+  .card-lift:is(:hover, :focus-within) [data-slot='media'] img {
+    scale: 1.05;
+  }
+
+  .lift {
+    transition-property:
+      color, background-color, border-color, translate, box-shadow;
+  }
+  @media (hover: hover) {
+    .lift:hover:not(:active) {
+      translate: 0 -0.125rem;
+      box-shadow: var(--shadow-raised-value);
+    }
+  }
+
+  .back-to-top {
+    animation: pop var(--duration-enter) var(--ease-enter-value) backwards;
+  }
+  .consent-bar {
+    animation: rise-in var(--duration-reveal) var(--ease-enter-value) backwards;
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.8;
+      translate: 0 1rem;
+    }
+  }
+}
+
+/* ── Room for the cookie question while it is open ──────────────────────── */
+html {
+  scroll-padding-bottom: var(--consent-height, 0px);
+}
+.site-footer {
+  padding-bottom: var(--consent-height, 0px);
+}
+.back-to-top {
+  margin-bottom: var(--consent-height, 0px);
+}
+
+/* ── The header once the page has moved ─────────────────────────────────── */
+.site-header {
+  transition: box-shadow var(--duration-slow) var(--ease-standard-value);
+}
+html[data-scrolled] .site-header {
+  box-shadow: var(--shadow-raised-value);
+}
+
+.read-progress {
+  scale: 0 1;
+  transform-origin: left center;
+}
+@supports (animation-timeline: scroll()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .read-progress {
+      animation: read-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes read-progress {
+      to {
+        scale: 1 1;
+      }
+    }
+  }
+}

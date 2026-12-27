@@ -137,7 +137,7 @@ export function DesktopNav({ sections }: { sections: LabNavItem[] }) {
                 hidden={!isOpen}
                 className='z-popover absolute top-full left-0 pt-2'
               >
-                <div className='border-border bg-surface-elevated w-[26rem] rounded-xl border p-2 shadow-lg'>
+                <div className='border-border bg-surface-elevated shadow-floating w-[26rem] rounded-xl border p-2'>
                   <p className='type-caption text-fg-muted px-3 pt-2 pb-3'>
                     {section.description}
                   </p>

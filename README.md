@@ -16,7 +16,22 @@ Contact requests, consultation reservations and newsletter signups are stored in
 directory and a single persistent server. Email delivery and calendar
 synchronization are disabled.
 
-The site contains locally written articles, policy overviews and testimonial
-excerpts. The preview requests that search engines skip indexing.
+Search engines are kept out until `NEXT_PUBLIC_ALLOW_INDEXING=true`. See
+`.env.example` for every setting.
+
+## Changing content
+
+- **Images:** `src/config/media.ts` lists them all. Prompts for the missing ones
+  are in `docs/image-prompts.md`; save each file in `public/media/generated/`.
+- **Client logos:** `src/config/client-logos.ts`, files in
+  `public/media/logos/`.
+- **Statistics:** `src/config/labserve-stats.ts`.
+- **Articles and policies:** `src/content/`.
+- **Who each page is for:** `docs/personas.md`. Read it before changing copy.
+- **Colours, type and shape:**
+  `docs/website-migration/design-system-reference.md`.
+
+## Checks
 
 Run `corepack pnpm verify` for lint, type, contrast and production build checks.
+Run `corepack pnpm test:e2e` after a build for the browser smoke tests.

@@ -2,15 +2,7 @@ import type { ElementType, ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
 
-/**
- * A heading with the display gradient run through it.
- *
- * The gradient's light stop is `--teal-650`, measured at 5.10:1 on white, so
- * the heading clears AA even where the gradient is lightest
- * (docs/COLORS_AND_THEMES.md). A pale decorative blue would look closer to
- * the reference design and fail — this is the one place that trade is not
- * available.
- */
+/** A heading in a display size. One solid colour, like the logo's lettering. */
 export function DisplayHeading({
   as: Tag = 'h2',
   size = 'h2',
@@ -34,7 +26,7 @@ export function DisplayHeading({
           : size === 'h1'
             ? 'type-h1'
             : 'type-h2',
-        onDark ? 'text-gradient-on-dark' : 'text-gradient',
+        onDark ? 'text-fg-on-dark' : 'text-fg',
         align === 'center' ? 'text-center' : 'text-left',
         'text-balance',
         className
@@ -42,31 +34,5 @@ export function DisplayHeading({
     >
       {children}
     </Tag>
-  );
-}
-
-/**
- * The short rule the reference design places above a section heading. Purely
- * decorative, so it is hidden from assistive technology.
- */
-export function SectionRule({
-  align = 'center',
-  onDark = false,
-  className,
-}: {
-  align?: 'center' | 'start';
-  onDark?: boolean;
-  className?: string;
-}) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        'block h-0.5 w-10 rounded-full',
-        onDark ? 'bg-fg-on-dark-accent' : 'bg-accent-mark',
-        align === 'center' && 'mx-auto',
-        className
-      )}
-    />
   );
 }
