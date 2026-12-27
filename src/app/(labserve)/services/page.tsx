@@ -42,14 +42,17 @@ export default function Page() {
 
       <Section>
         <Container>
-          <ul className='grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3'>
+          <ul
+            data-reveal='stagger'
+            className='grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3'
+          >
             {services.map((service, i) => (
               <li
                 key={service.href}
                 className={
                   i === 0
-                    ? 'group relative grid gap-6 sm:col-span-2 lg:col-span-3 lg:grid-cols-2 lg:items-center lg:gap-14'
-                    : 'group relative flex flex-col gap-4'
+                    ? 'card-lift group relative grid gap-6 sm:col-span-2 lg:col-span-3 lg:grid-cols-2 lg:items-center lg:gap-14'
+                    : 'card-lift group relative flex flex-col gap-4'
                 }
               >
                 <MediaFrame

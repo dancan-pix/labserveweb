@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Mono, Inter_Tight } from 'next/font/google';
 
+import { MotionDirector } from '@/components/app-shell/motion-director';
+import { PageScrollbar } from '@/components/app-shell/page-scrollbar';
 import { labserve } from '@/config/labserve';
 import { indexable, siteUrl } from '@/config/site';
 import { theme } from '@/config/theme';
@@ -50,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang='en'
+      data-scroll-behavior='smooth'
       data-theme={theme.palette}
       className={`${interTight.variable} ${plexMono.variable} h-full antialiased`}
     >
@@ -57,7 +60,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           base-layer `body { font-family }` was silently not emitted, and the
           whole site fell back to the system stack while every heading looked
           correct. A utility resolves through @theme and cannot go missing. */}
-      <body className='flex min-h-full flex-col font-sans'>{children}</body>
+      <body className='flex min-h-full flex-col font-sans'>
+        {children}
+        <MotionDirector />
+        <PageScrollbar />
+      </body>
     </html>
   );
 }

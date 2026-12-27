@@ -12,7 +12,7 @@ deployed.
 | Typecheck                                               | Pass                                                                |
 | Contrast                                                | 65 required pairs pass, normal and high contrast                    |
 | Production build                                        | Pass                                                                |
-| Smoke tests (`pnpm test:e2e`, production build)         | 48 of 48 pass                                                       |
+| Smoke tests (`pnpm test:e2e`, production build)         | 55 of 55 pass                                                       |
 | Accessibility scan (axe, WCAG 2.2 AA and best practice) | 42 scans, 21 addresses at 2 widths, no violations                   |
 | Contact, booking and newsletter forms                   | Pass. Test records removed                                          |
 | Keyboard: skip link, menu, map, questions               | Pass                                                                |
@@ -22,7 +22,12 @@ deployed.
 The smoke tests open all 41 pages. On each they check for one main heading, no
 sideways scrolling at 375, 390, 768, 1024, 1280, 1440 and 1920 px, loaded
 images, no browser errors and no LabSci wording. They also check unique titles,
-every internal link and all 41 redirects.
+every internal link and all 41 redirects, and that sections arrive, questions
+open one at a time, articles load in sixes and the cookie choice is kept.
+
+The Google Analytics switch was tested with a dummy ID and Google blocked:
+nothing is requested before a visitor accepts, and rejecting later removes its
+cookies. It has not been tested with a real ID.
 
 ## Not checked
 
@@ -55,7 +60,9 @@ motion.
    ready to be found. Both take effect at build time.
 3. **Decide how form messages reach LabServe.** They are saved to a local file
    and no email is sent. A host without permanent storage would lose them.
-4. Point both old domains at this site so the redirects work.
+4. **Set `NEXT_PUBLIC_GA_ID`** if LabServe wants Google Analytics. Without it
+   the cookie question is still asked, but nothing loads after a yes.
+5. Point both old domains at this site so the redirects work.
 
 ## For LabServe to confirm
 
@@ -64,7 +71,8 @@ motion.
 3. Water testing. The terms of service exclude sample custody, and it is unclear
    which laboratory performs EPA 522.
 4. The ISO 17025 article's clause number, audit interval and percentages.
-5. Privacy policy. It says the site uses Google Analytics; this site does not.
+5. Privacy policy. It says the site uses Google Analytics, but not that visitors
+   are asked first or can change their answer under “Cookie settings”.
 6. Street address and ZIP code. Both spellings appear in old pages, and the
    policy text repeats it.
 7. Training agreement. It names California law and a different company address,

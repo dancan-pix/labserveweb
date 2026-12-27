@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { BrandMark } from '@/components/app-shell/brand-mark';
+import { CookieSettings } from '@/components/app-shell/cookie-consent';
 import { Container } from '@/components/shared/section';
 import { labserve, labserveLinks, telHref } from '@/config/labserve';
 
@@ -41,7 +42,10 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer data-ground='dark' className='bg-surface-dark text-fg-on-dark'>
+    <footer
+      data-ground='dark'
+      className='site-footer bg-surface-dark text-fg-on-dark'
+    >
       <Container className='grid gap-12 py-16 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)] lg:gap-20'>
         <div className='flex flex-col items-start gap-5'>
           <BrandMark className='size-24 md:size-28' />
@@ -84,7 +88,7 @@ export function SiteFooter() {
         </div>
       </Container>
       <Container>
-        <div className='border-border-on-dark type-body-sm text-fg-on-dark-secondary flex flex-col gap-4 border-t py-6 md:flex-row md:justify-between'>
+        <div className='border-border-on-dark type-body-sm text-fg-on-dark-secondary flex flex-col gap-4 border-t pt-6 pb-20 md:flex-row md:justify-between'>
           <ul aria-label='Policies' className='flex flex-wrap gap-x-6 gap-y-2'>
             {[
               ['Terms of service', '/policies/legal'],
@@ -97,6 +101,9 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettings className='cursor-pointer hover:underline' />
+            </li>
           </ul>
           <ul
             aria-label='Social media'

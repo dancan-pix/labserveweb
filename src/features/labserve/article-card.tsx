@@ -13,7 +13,7 @@ export const formatDate = (iso: string) =>
 
 export function ArticleCard({ article }: { article: ArticleCardData }) {
   return (
-    <article className='group relative flex h-full flex-col gap-4'>
+    <article className='card-lift group relative flex h-full flex-col gap-4'>
       {article.cover ? (
         <MediaFrame
           id={article.cover}

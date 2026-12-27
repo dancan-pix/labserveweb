@@ -103,6 +103,10 @@
   --accent-mark-subtle: var(--sky-200);
 
   --focus-ring: var(--sky-700);
+
+  /* Mid-tones: they must show on white, on the brand blue and on graphite. */
+  --scrollbar-thumb: var(--graphite-500);
+  --scrollbar-thumb-hover: var(--sky-600);
   --text-selection: var(--sky-200);
   --overlay-scrim: color-mix(in srgb, var(--graphite-950) 55%, transparent);
   --image-scrim: color-mix(in srgb, var(--graphite-950) 62%, transparent);

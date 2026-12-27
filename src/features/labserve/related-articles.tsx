@@ -27,7 +27,10 @@ export function RelatedArticles({
     <Section ground={current ? 'inset' : 'canvas'}>
       <Container className='flex flex-col gap-10'>
         <h2 className='type-h2'>Related reading</h2>
-        <ul className='grid gap-x-8 gap-y-12 md:grid-cols-3'>
+        <ul
+          data-reveal='stagger'
+          className='grid gap-x-8 gap-y-12 md:grid-cols-3'
+        >
           {related.map(({ article }) => (
             <li key={article.slug}>
               <ArticleCard article={toCard(article)} />

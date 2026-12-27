@@ -65,7 +65,10 @@ export default function Page() {
       <Section>
         <Container className='flex flex-col gap-12'>
           <h2 className='type-h2'>Three ways to protect a system</h2>
-          <ul className='grid gap-x-8 gap-y-12 md:grid-cols-3'>
+          <ul
+            data-reveal='stagger'
+            className='grid gap-x-8 gap-y-12 md:grid-cols-3'
+          >
             {products.map(product => (
               <li key={product.id} className='flex flex-col gap-4'>
                 <MediaFrame id={product.id} contain ratio='1 / 1' />

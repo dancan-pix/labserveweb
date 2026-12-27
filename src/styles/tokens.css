@@ -205,7 +205,10 @@
   --duration-base: 180ms;
   --duration-slow: 280ms;
   --duration-enter: 320ms;
-  --duration-reveal: 640ms;
+  --duration-reveal: 800ms;
+  /* A trace or picture finding its place. */
+  --duration-draw: 1600ms;
+  --duration-count: 1800ms;
   /* One trace changing into another in the symptom explorer. */
   --duration-morph: 700ms;
   /* The hero: the first run, then every sweep after it. */
@@ -218,8 +221,7 @@
   --ease-in-out-value: cubic-bezier(0.4, 0, 0.2, 1);
 
   --motion-enter-distance: 0.5rem;
-  --motion-reveal-distance: 1.25rem;
-  --motion-stagger-step: 60ms;
+  --motion-stagger-step: 90ms;
 }
 
 /* The header grows once there is room for it. */

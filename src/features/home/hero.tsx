@@ -10,7 +10,7 @@ export function HomeHero() {
   return (
     <section className='bg-surface-brand overflow-hidden'>
       <Container className='grid items-center gap-10 pt-10 pb-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:pt-16'>
-        <div className='flex flex-col items-start gap-6'>
+        <div className='rise-children flex flex-col items-start gap-6'>
           <DisplayHeading as='h1' size='display' align='start'>
             When an instrument stops, your lab shouldn’t.
           </DisplayHeading>
@@ -28,7 +28,7 @@ export function HomeHero() {
             </LinkButton>
           </div>
         </div>
-        <div className='frame overflow-hidden'>
+        <div className='frame settle overflow-hidden'>
           <MediaFrame
             id='home-hero'
             preload

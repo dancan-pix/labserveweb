@@ -19,6 +19,8 @@
 
 @import '../styles/tokens.css';
 @import '../styles/themes.css';
+@import '../styles/site-motion.css';
+@import '../styles/scrollbar.css';
 
 @theme inline {
   /* Clear Tailwind's palette. Only `transparent` and `currentColor` survive,
@@ -357,24 +359,6 @@
 
 @utility bg-card-wash {
   background-image: var(--gradient-card);
-}
-
-/* ══ SCROLL REVEAL ═════════════════════════════════════════════════════
- *
- * Sections arrive as the page scrolls, as the reference design does. The
- * element starts offset and transparent, and `data-revealed` releases it.
- *
- * Three things keep it honest:
- *   - Reduced motion collapses every duration globally (see the base layer),
- *     so this becomes an instant appearance rather than a disabled feature.
- *   - Content is in the DOM and readable regardless; this is presentation.
- *   - If JavaScript never runs, `.reveal` without the attribute would hide
- *     content, so the initial state is applied by script, not by CSS.
- */
-@utility reveal {
-  transition:
-    opacity var(--duration-reveal) ease-in-out,
-    transform var(--duration-reveal) var(--ease-enter-value);
 }
 
 /* ══ LAYOUT HELPERS ════════════════════════════════════════════════════ */

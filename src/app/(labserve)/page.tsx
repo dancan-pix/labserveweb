@@ -5,7 +5,6 @@ import { CtaBand } from '@/components/shared/cta-band';
 import { DetailRows } from '@/components/shared/detail-rows';
 import { JsonLd } from '@/components/shared/json-ld';
 import { MediaFrame } from '@/components/shared/media-frame';
-import { Reveal } from '@/components/shared/reveal';
 import { Container, Section } from '@/components/shared/section';
 import { SplitSection } from '@/components/shared/split-section';
 import { industries } from '@/config/industries';
@@ -44,7 +43,7 @@ export default function HomePage() {
 
       <Section ground='dark' id='symptoms' className='scroll-mt-20'>
         <Container className='flex flex-col gap-10'>
-          <div className='flex max-w-3xl flex-col gap-4'>
+          <div data-reveal='up' className='flex max-w-3xl flex-col gap-4'>
             <h2 className='type-h2 text-balance'>
               What does your chromatogram look like?
             </h2>
@@ -105,12 +104,15 @@ export default function HomePage() {
               How LabServe helps each industry
             </Link>
           </div>
-          <ul className='grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-6'>
+          <ul
+            data-reveal='stagger'
+            className='grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-6'
+          >
             {industries.map((industry, i) => (
               <li
                 key={industry.id}
                 className={cn(
-                  'group relative flex flex-col gap-4',
+                  'card-lift group relative flex flex-col gap-4',
                   i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'
                 )}
               >
@@ -150,7 +152,7 @@ export default function HomePage() {
           <h2 id='testimonials-title' className='sr-only'>
             What clients say
           </h2>
-          <figure className='flex max-w-5xl flex-col gap-6'>
+          <figure data-reveal='up' className='flex max-w-5xl flex-col gap-6'>
             <blockquote className='type-h2 text-balance'>
               “{lead.quote}”
             </blockquote>
@@ -159,7 +161,10 @@ export default function HomePage() {
               {lead.role}
             </figcaption>
           </figure>
-          <ul className='border-border-on-brand grid gap-8 border-t pt-10 sm:grid-cols-2 lg:grid-cols-4'>
+          <ul
+            data-reveal='stagger'
+            className='border-border-on-brand grid gap-8 border-t pt-10 sm:grid-cols-2 lg:grid-cols-4'
+          >
             {quotes.map(item => (
               <li key={item.quote}>
                 <figure className='flex h-full flex-col justify-between gap-4'>
@@ -242,20 +247,21 @@ export default function HomePage() {
               All {articles.length} articles
             </Link>
           </div>
-          <Reveal>
-            <ul className='grid gap-x-8 gap-y-12 md:grid-cols-3'>
-              {picks.map(slug => {
-                const article = articles.find(item => item.slug === slug);
-                return (
-                  article && (
-                    <li key={slug}>
-                      <ArticleCard article={toCard(article)} />
-                    </li>
-                  )
-                );
-              })}
-            </ul>
-          </Reveal>
+          <ul
+            data-reveal='stagger'
+            className='grid gap-x-8 gap-y-12 md:grid-cols-3'
+          >
+            {picks.map(slug => {
+              const article = articles.find(item => item.slug === slug);
+              return (
+                article && (
+                  <li key={slug}>
+                    <ArticleCard article={toCard(article)} />
+                  </li>
+                )
+              );
+            })}
+          </ul>
         </Container>
       </Section>
 

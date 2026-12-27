@@ -1,0 +1,84 @@
+/*
+ * LabServe's scrollbar: a rounded graphite thumb that turns blue when it is
+ * pointed at, with nothing behind it.
+ *
+ * The page's own bar floats over the content (app-shell/page-scrollbar.tsx).
+ * Browsers always reserve an opaque strip for the built-in one, so it is hidden
+ * where the floating one can stand in: with script, and a mouse. Panels that
+ * scroll inside the page keep the built-in bar, in the same colours.
+ *
+ * Touch screens and forced colours are left as they are.
+ */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  @media (scripting: enabled) {
+    html {
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Setting these would switch off the hover colour in Chromium and Safari. */
+  @supports not selector(::-webkit-scrollbar) {
+    body * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-thumb {
+    /* The clear border makes it slim to look at and easy to grab. */
+    border: 0.1875rem solid transparent;
+    border-radius: 9999px;
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}
+
+.page-scrollbar {
+  display: none;
+}
+
+@media screen and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .page-scrollbar[data-needed] {
+    display: block;
+    position: fixed;
+    inset-block: 0;
+    right: 0;
+    width: 0.875rem;
+    z-index: var(--z-header);
+    touch-action: none;
+    user-select: none;
+  }
+  .page-scrollbar > span {
+    position: absolute;
+    top: 0;
+    right: 0.1875rem;
+    width: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--scrollbar-thumb);
+    transition:
+      width var(--duration-fast) var(--ease-standard-value),
+      background-color var(--duration-fast) var(--ease-standard-value);
+  }
+  .page-scrollbar:is(:hover, [data-dragging]) > span {
+    width: 0.5rem;
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}

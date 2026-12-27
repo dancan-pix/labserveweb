@@ -76,7 +76,10 @@ export function CoverageMap() {
 
   return (
     <div className='grid items-center gap-10 lg:grid-cols-2 lg:gap-16'>
-      <div className='grid aspect-[5/4] grid-cols-5 grid-rows-4 gap-2'>
+      <div
+        data-reveal='stagger-zoom'
+        className='grid aspect-[5/4] grid-cols-5 grid-rows-4 gap-2'
+      >
         {tiles.map(tile => {
           const on =
             tile.region === active || (tile.state === 'NY' && inNewYork);
@@ -119,7 +122,7 @@ export function CoverageMap() {
           );
         })}
       </div>
-      <ul className='border-border-divider border-t'>
+      <ul data-reveal='stagger' className='border-border-divider border-t'>
         {regions.map(region => {
           const on = region.id === active;
           return (

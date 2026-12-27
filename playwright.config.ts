@@ -11,7 +11,25 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   reporter: 'line',
-  use: { baseURL },
+  use: {
+    baseURL,
+    // Most tests are a visitor who has already answered the cookie question.
+    storageState: {
+      cookies: [
+        {
+          name: 'labserve-consent',
+          value: 'rejected',
+          domain: new URL(baseURL).hostname,
+          path: '/',
+          expires: -1,
+          httpOnly: false,
+          secure: false,
+          sameSite: 'Lax',
+        },
+      ],
+      origins: [],
+    },
+  },
   webServer: process.env.BASE_URL
     ? undefined
     : {

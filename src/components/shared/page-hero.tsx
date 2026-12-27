@@ -33,8 +33,8 @@ export function PageHero({
         <div
           className={
             image
-              ? 'flex flex-col items-start justify-center gap-5 py-10 lg:min-h-[32rem] lg:w-1/2 lg:py-16 lg:pr-16'
-              : 'flex max-w-3xl flex-col items-start gap-5 py-12 md:py-16'
+              ? 'rise-children flex flex-col items-start justify-center gap-5 py-10 lg:min-h-[32rem] lg:w-1/2 lg:py-16 lg:pr-16'
+              : 'rise-children flex max-w-3xl flex-col items-start gap-5 py-12 md:py-16'
           }
         >
           <Breadcrumbs trail={trail} />
@@ -50,7 +50,7 @@ export function PageHero({
         </div>
       </Container>
       {image && (
-        <div className='relative aspect-[4/3] w-full sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2'>
+        <div className='settle relative aspect-[4/3] w-full sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2'>
           <MediaFrame id={image} fill preload />
         </div>
       )}

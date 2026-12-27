@@ -10,6 +10,7 @@ export function ProcessSteps({
 }) {
   return (
     <ol
+      data-reveal='stagger'
       className={cn(
         'grid gap-8 lg:auto-cols-fr lg:grid-flow-col lg:gap-6',
         className
@@ -18,8 +19,13 @@ export function ProcessSteps({
       {steps.map((step, i) => (
         <li
           key={step.title}
-          className='border-border-strong relative flex flex-col gap-2 border-l pb-1 pl-6 lg:border-t lg:border-l-0 lg:pt-6 lg:pl-0'
+          className='relative flex flex-col gap-2 pb-1 pl-6 lg:pt-6 lg:pl-0'
         >
+          <span
+            aria-hidden
+            data-step-line
+            className='bg-border-strong absolute inset-y-0 left-0 w-px lg:inset-x-0 lg:bottom-auto lg:h-px lg:w-auto'
+          />
           <span
             aria-hidden
             className='bg-accent-mark absolute top-1.5 -left-1.5 size-3 rounded-full lg:-top-1.5 lg:left-0'

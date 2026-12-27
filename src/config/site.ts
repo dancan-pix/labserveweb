@@ -10,6 +10,9 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
 /** Search engines stay out until this is switched on deliberately. */
 export const indexable = process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true';
 
+/** Google Analytics measurement ID, such as G-XXXXXXX. Unset: no analytics. */
+export const analyticsId = process.env.NEXT_PUBLIC_GA_ID;
+
 export const absolute = (path: string) => (siteUrl ? siteUrl + path : path);
 
 /** Title, description, canonical and social tags for one page. */

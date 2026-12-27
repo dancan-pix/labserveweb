@@ -72,7 +72,7 @@ export default function Page() {
       <Section ground='brand' id='team' className='scroll-mt-20'>
         <Container className='flex flex-col gap-12'>
           <h2 className='type-h2'>Who you’ll work with</h2>
-          <ul className='grid gap-12 lg:grid-cols-2'>
+          <ul data-reveal='stagger' className='grid gap-12 lg:grid-cols-2'>
             {leaders.map(person => (
               <li
                 key={person.name}

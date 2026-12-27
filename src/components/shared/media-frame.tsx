@@ -61,6 +61,7 @@ export function MediaFrame({
 
   return (
     <div
+      data-slot='media'
       className={cn(
         'bg-surface-inset relative overflow-hidden',
         fill ? 'absolute inset-0 h-full w-full' : 'w-full rounded-xl',

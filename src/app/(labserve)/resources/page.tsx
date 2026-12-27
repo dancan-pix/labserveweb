@@ -22,6 +22,7 @@ const entries = articles.map(article => {
   const card = toCard(article);
   return {
     slug: card.slug,
+    title: card.title,
     category: card.category,
     text: [card.title, card.summary, card.category, card.keywords]
       .join(' ')

@@ -5,7 +5,10 @@ import { findSupplied } from '@/lib/media';
 /** Client logos, or labelled slots until the official files are supplied. */
 export function LogoStrip() {
   return (
-    <ul className='grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6'>
+    <ul
+      data-reveal='stagger'
+      className='grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6'
+    >
       {clientLogos.map(logo => {
         const src = findSupplied('logos', logo.id, ['svg', 'webp', 'png']);
         return (

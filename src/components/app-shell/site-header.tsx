@@ -11,7 +11,7 @@ import { enquiryHref } from '@/config/enquiries';
 
 export function SiteHeader() {
   return (
-    <header className='z-header border-border-divider bg-surface-canvas sticky top-0 border-b'>
+    <header className='site-header z-header border-border-divider bg-surface-canvas sticky top-0 border-b'>
       <Container className='h-header flex items-center justify-between gap-4'>
         <Link
           href='/'
@@ -52,6 +52,10 @@ export function SiteHeader() {
           </div>
         </div>
       </Container>
+      <span
+        aria-hidden
+        className='read-progress bg-fg-accent pointer-events-none absolute inset-x-0 -bottom-px h-0.5'
+      />
     </header>
   );
 }

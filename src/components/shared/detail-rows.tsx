@@ -16,7 +16,10 @@ export function DetailRows({
   className?: string;
 }) {
   return (
-    <dl className={cn('border-border-divider w-full border-t', className)}>
+    <dl
+      data-reveal='stagger'
+      className={cn('border-border-divider w-full border-t', className)}
+    >
       {items.map(item => (
         <div
           key={item.title}

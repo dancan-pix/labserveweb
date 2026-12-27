@@ -5,7 +5,8 @@ import { JsonLd } from '@/components/shared/json-ld';
 export type Faq = { question: string; answer: string[]; list?: string[] };
 
 /**
- * Questions that open in place. Native <details>, so it works without
+ * Questions that open in place, one at a time: details that share a `name`
+ * close each other. Native <details>, so it works without
  * JavaScript, and find-in-page opens the right answer.
  */
 export function FaqList({ items }: { items: Faq[] }) {
@@ -14,6 +15,7 @@ export function FaqList({ items }: { items: Faq[] }) {
       {items.map(item => (
         <details
           key={item.question}
+          name='faq'
           className='group border-border-divider border-b'
         >
           <summary className='type-h4 text-fg hover:text-fg-link flex cursor-pointer list-none items-start justify-between gap-6 py-5 transition-colors [&::-webkit-details-marker]:hidden'>

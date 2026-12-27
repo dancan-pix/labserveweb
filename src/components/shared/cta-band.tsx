@@ -35,6 +35,7 @@ export function CtaBand({
       className='bg-surface-dark-raised text-fg-on-dark relative overflow-hidden'
     >
       <svg
+        data-reveal='draw'
         aria-hidden
         focusable='false'
         viewBox='0 0 1600 140'
@@ -50,13 +51,16 @@ export function CtaBand({
         />
       </svg>
       <Container className='relative flex flex-col gap-8 pt-14 pb-28 lg:flex-row lg:items-center lg:justify-between'>
-        <div className='flex max-w-2xl flex-col gap-3'>
+        <div data-reveal='up' className='flex max-w-2xl flex-col gap-3'>
           <DisplayHeading onDark align='start'>
             {title}
           </DisplayHeading>
           <p className='type-body text-fg-on-dark-secondary'>{body}</p>
         </div>
-        <div className='flex flex-wrap items-center gap-x-6 gap-y-4'>
+        <div
+          data-reveal='up'
+          className='flex flex-wrap items-center gap-x-6 gap-y-4'
+        >
           <LinkButton href={action.href} variant='outline' size='lg'>
             {action.label}
           </LinkButton>

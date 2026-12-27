@@ -37,7 +37,17 @@ capitalised labels are gone.
 - The hero trace draws once, then a pen keeps sweeping it like a live
   instrument. The peaks are links and never move. It stops off screen.
 - The symptom trace moves when someone chooses a symptom.
-- Reduced motion turns both off.
+- Sections and lists arrive as they are scrolled to. Add `data-reveal` to an
+  element; `motion-director.tsx` lists the kinds. Figures count up, step lines
+  and the closing trace draw themselves, and linked cards lift on hover.
+- Questions open one at a time.
+- Nothing is hidden without JavaScript or in print. Reduced motion turns all of
+  it off.
+- The page scrollbar floats over the content with nothing behind it
+  (`page-scrollbar.tsx`, `scrollbar.css`). Touch screens, forced colours and
+  visitors without JavaScript keep the browser's own.
+- `/resources` shows six articles and adds six more as the reader nears the end.
+  Search and filters always cover all of them.
 
 ## Grounds
 
