@@ -1,7 +1,8 @@
 # Verification report
 
-27 December 2026, branch `feat/bring-site-to-life`. Nothing has been committed,
-pushed or deployed.
+27 December 2026, branch `feat/bring-site-to-life`. Submitted for review in
+[pull request 1](https://github.com/dancan-pix/labserveweb/pull/1). Not
+deployed.
 
 ## Results
 
